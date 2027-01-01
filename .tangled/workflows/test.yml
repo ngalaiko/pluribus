@@ -1,0 +1,14 @@
+when:
+  - event: manual
+engine: microvm
+image: nixos
+dependencies: [expect, sqlite]
+environment:
+  CARGO_PROFILE_TEST_DEBUG: '0'
+  CARGO_INCREMENTAL: '0'
+steps:
+  - name: Install plugin fixtures and run all workspace tests including loopback tests
+    command: |
+      set -eu
+      unset GITHUB_MIRROR_KEY_B64
+      nix-shell --run 'pluribus-sync-plugins && cargo test --locked --workspace -- --include-ignored'

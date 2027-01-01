@@ -1,0 +1,10 @@
+when:
+  - event: manual
+engine: microvm
+image: nixos
+steps:
+  - name: Build and exercise the release archives without publishing
+    command: |
+      set -eu
+      unset GITHUB_MIRROR_KEY_B64
+      nix-build -A release --no-out-link

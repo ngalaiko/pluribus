@@ -30,9 +30,13 @@ after guest or WIT changes before running packaged integration tests. Loopback
 fixtures require local socket access. Build dependencies may download on a fresh
 machine; `CARGO_NET_OFFLINE=true` requires cached Cargo dependencies.
 
-[CI](../.github/workflows/ci.yml) rejects compiler and Clippy warnings and runs
-these checks, both Nix builds, and `nix flake check`. Ordinary tests use fixtures.
-The live memory evaluation requires explicit environment variables; leave them
+[Spindle](../.tangled/workflows/) checks the flake, formatting and strict Clippy
+on Tangled pushes to `master` and pull requests. Run the application build,
+archive build and workspace tests manually. Each can exceed Spindle’s 15-minute
+limit on a cold cache, so use the local commands above for a full run.
+
+Ordinary tests use fixtures. The live memory evaluation requires explicit
+environment variables; leave them
 unset for the local suite.
 
 ## Focused checks

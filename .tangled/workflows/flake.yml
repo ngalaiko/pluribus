@@ -1,0 +1,13 @@
+when:
+  - event: push
+    branch: master
+  - event: pull_request
+    branch: '**'
+engine: microvm
+image: nixos
+steps:
+  - name: Check flake outputs
+    command: |
+      set -eu
+      unset GITHUB_MIRROR_KEY_B64
+      nix flake check
